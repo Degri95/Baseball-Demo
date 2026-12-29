@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legends Diamond — All-Time Baseball Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP BROADCAST SCOREBOARD BAR -->
+  <header class="scoreboard-bar" id="scoreboardBar">
+    <div class="sb-brand">
+      <div class="sb-crest">LD</div>
+      <div class="sb-brand-text">
+        <span class="sb-title">LEGENDS DIAMOND</span>
+        <span class="sb-sub">ALL-TIME BROADCAST</span>
+      </div>
+    </div>
+
+    <div class="sb-score-bug" aria-label="Live Scoreboard">
+      <div class="bug-teams">
+        <div class="bug-team-row" id="bugAwayRow">
+          <span class="bug-team-dot" id="bugAwayColor"></span>
+          <span class="bug-team-abbr" id="bugAwayAbbr">AT</span>
+          <span class="bug-team-name" id="bugAwayName">TITANS</span>
+          <span class="bug-team-score" id="bugAwayScore">0</span>
+        </div>
+        <div class="bug-team-row" id="bugHomeRow">
+          <span class="bug-team-dot" id="bugHomeColor"></span>
+          <span class="bug-team-abbr" id="bugHomeAbbr">NM</span>
+          <span class="bug-team-name" id="bugHomeName">MONARCHS</span>
+          <span class="bug-team-score" id="bugHomeScore">0</span>
+        </div>
+      </div>
+
+      <div class="bug-divider"></div>
+
+      <div class="bug-inning-box">
+        <span class="bug-inning" id="bugInning">▲ 1</span>
+        <span class="bug-count" id="bugCount">0-0</span>
+      </div>
+
+      <div class="bug-diamond-wrap" title="Runners on Base">
+        <svg viewBox="0 0 46 46" class="bases-svg" id="basesSvg">
+          <polygon id="base2" points="23,4 31,12 23,20 15,12" class="base-pip" />
+          <polygon id="base3" points="11,16 19,24 11,32 3,24" class="base-pip" />
+          <polygon id="base1" points="35,16 43,24 35,32 27,24" class="base-pip" />
+        </svg>
+      </div>
+
+      <div class="bug-outs-wrap">
+        <span class="bug-mini-label">OUTS</span>
+        <div class="outs-lamps" id="outsLamps">
+          <span class="lamp"></span>
+          <span class="lamp"></span>
+          <span class="lamp"></span>
+        </div>
+      </div>
+
+      <div class="bug-pc-wrap">
+        <span class="bug-mini-label">PITCHES</span>
+        <span class="bug-pc" id="bugPitches">0</span>
+      </div>
+    </div>
+
+    <div class="sb-controls">
+      <div class="mode-toggle" role="group" aria-label="Play Mode">
+        <button class="pill-btn active" id="btnModeManager" data-mode="manager">Manager</button>
+        <button class="pill-btn" id="btnModeAuto" data-mode="auto">Auto-Sim</button>
+      </div>
+      <div class="speed-toggle" role="group" aria-label="Simulation Speed">
+        <button class="pill-btn active" data-speed="1">1x</button>
+        <button class="pill-btn" data-speed="2">2x</button>
+        <button class="pill-btn" data-speed="4">4x</button>
+      </div>
+      <button class="icon-btn" id="btnAudio" title="Toggle Sound">🔊</button>
+      <button class="action-nav-btn" id="btnBoxScore">Box Score</button>
+      <button class="action-nav-btn secondary" id="btnNewGame">New Game</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN BROADCAST STAGE -->
+  <main class="broadcast-grid">
+    <!-- LEFT RAIL: RETRO PLAYER CARDS (BATTER + PITCHER) -->
+    <aside class="rail rail-left">
+      <section class="retro-card" id="batterCard">
+        <div class="rc-header">
+          <span class="rc-tag">AT BAT</span>
+          <span class="rc-team" id="batterTeamTag">TITANS</span>
+        </div>
+        <div class="rc-body">
+          <div class="rc-portrait" id="batterPortrait"></div>
+          <div class="rc-meta">
+            <h2 class="rc-name" id="batterName">Rickey Henderson</h2>
+            <p class="rc-nick" id="batterNick">"Man of Steal"</p>
+            <div class="rc-chips">
+              <span class="chip" id="batterHand">B: R / T: L</span>
+              <span class="chip" id="batterEra">1979–2003</span>
+            </div>
+            <div class="rc-gameline" id="batterLine">0-0 · .000 AVG · 0 RBI</div>
+          </div>
+        </div>
+        <div class="rc-ratings" id="batterRatings"></div>
+      </section>
+
+      <section class="retro-card" id="pitcherCard">
+        <div class="rc-header">
+          <span class="rc-tag pitcher-tag">ON THE MOUND</span>
+          <span class="rc-team" id="pitcherTeamTag">MONARCHS</span>
+        </div>
+        <div class="rc-body">
+          <div class="rc-portrait" id="pitcherPortrait"></div>
+          <div class="rc-meta">
+            <h2 class="rc-name" id="pitcherName">Sandy Koufax</h2>
+            <p class="rc-nick" id="pitcherNick">"Left Arm of God"</p>
+            <div class="rc-chips">
+              <span class="chip" id="pitcherHand">T: L · SP</span>
+              <span class="chip" id="pitcherPC">0 P · 0.0 IP</span>
+            </div>
+            <div class="stamina-wrap">
+              <div class="stamina-label">
+                <span>STAMINA</span>
+                <span id="pitcherStamPct">100%</span>
+              </div>
+              <div class="stamina-bar"><div class="stamina-fill" id="pitcherStamFill" style="width:100%"></div></div>
+            </div>
+            <div class="rc-gameline" id="pitcherLine">0.0 IP · 0 H · 0 ER · 0 K</div>
+          </div>
+        </div>
+        <div class="rc-ratings" id="pitcherRatings"></div>
+        <div class="arsenal-chips" id="pitcherArsenalChips"></div>
+      </section>
+
+      <section class="due-up-panel">
+        <div class="panel-sub-header">
+          <span>DUE UP</span>
+          <span id="dueUpTeam">TITANS</span>
+        </div>
+        <div class="due-up-list" id="dueUpList"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER STAGE: STADIUM CANVAS + MANAGER CONSOLE -->
+    <section class="center-stage">
+      <div class="stadium-frame">
+        <canvas id="stadiumCanvas"></canvas>
+        <div class="stadium-hud-top">
+          <span class="hud-chip" id="matchupHud">MATCHUP READY</span>
+          <span class="hud-chip hud-shift" id="shiftHud">SHIFT: NORMAL</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MANAGER / SIM CONSOLE -->
+      <div class="manager-console" id="managerConsole">
+        <div class="console-dynamic" id="consoleDynamic">
+          <!-- Populated dynamically for Batting, Pitching, or Auto-Sim -->
+        </div>
+        <div class="console-sim-bar">
+          <button class="sim-btn primary-sim" id="btnAction">THROW PITCH <kbd>Space</kbd></button>
+          <button class="sim-btn" id="btnSimHalf">Half Inning</button>
+          <button class="sim-btn" id="btnSimFull">Full Inning</button>
+          <button class="sim-btn" id="btnSimEnd">Sim Game</button>
+          <button class="sim-btn bullpen-btn" id="btnBullpen">Bullpen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT RAIL: STRIKE ZONE TELEMETRY + PLAY-BY-PLAY TICKER -->
+    <aside class="rail rail-right">
+      <section class="telemetry-panel">
+        <div class="panel-header">
+          <span>STRIKE ZONE TELEMETRY</span>
+          <span class="ph-badge" id="lastPitchBadge">—</span>
+        </div>
+        <div class="sz-layout">
+          <div class="sz-svg-wrap">
+            <svg viewBox="0 0 180 200" id="strikeZoneSvg" class="sz-svg">
+              <!-- Outer chase zone backdrop -->
+              <rect x="8" y="10" width="164" height="172" rx="8" fill="#0d1c30" stroke="rgba(212,168,75,0.28)" stroke-width="1"/>
+              <!-- Inner 3x3 strike zone -->
+              <rect x="44" y="42" width="92" height="106" fill="#152c47" stroke="#f4ecda" stroke-width="2" rx="2"/>
+              <line x1="74.7" y1="42" x2="74.7" y2="148" stroke="rgba(244,236,218,0.28)" stroke-width="1"/>
+              <line x1="105.3" y1="42" x2="105.3" y2="148" stroke="rgba(244,236,218,0.28)" stroke-width="1"/>
+              <line x1="44" y1="77.3" x2="136" y2="77.3" stroke="rgba(244,236,218,0.28)" stroke-width="1"/>
+              <line x1="44" y1="112.7" x2="136" y2="112.7" stroke="rgba(244,236,218,0.28)" stroke-width="1"/>
+              <!-- Home plate -->
+              <polygon points="48,164 132,164 132,174 90,182 48,174" fill="#ebe3cf" stroke="#b3a488" stroke-width="1.2"/>
+              <!-- Pitched dots layer -->
+              <g id="szDotsLayer"></g>
+            </svg>
+          </div>
+          <div class="sz-legend">
+            <span><i class="dot dot-strike"></i>Strike</span>
+            <span><i class="dot dot-ball"></i>Ball</span>
+            <span><i class="dot dot-foul"></i>Foul</span>
+            <span><i class="dot dot-inplay"></i>In Play</span>
+          </div>
+        </div>
+        <div class="pitch-log-list" id="pitchLogList">
+          <div class="empty-msg">Waiting for first pitch…</div>
+        </div>
+      </section>
+
+      <section class="pbp-panel">
+        <div class="panel-header">
+          <span>PLAY-BY-PLAY CALL</span>
+          <span class="ph-badge" id="onAirBadge">ON AIR</span>
+        </div>
+        <div class="pbp-feed" id="pbpFeed"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- LAUNCH / TITLE OVERLAY -->
+  <div class="modal-backdrop open" id="launchOverlay">
+    <div class="launch-card">
+      <div class="launch-crest-row">
+        <span class="crest-star">★</span>
+        <span class="launch-eyebrow">VINTAGE-MODERN BASEBALL SIMULATION</span>
+        <span class="crest-star">★</span>
+      </div>
+      <h1 class="launch-title">LEGENDS DIAMOND</h1>
+      <p class="launch-desc">Manage timeless icons pitch-by-pitch or watch an electric all-star clash unfold under the stadium lights.</p>
+
+      <div class="matchup-preview">
+        <div class="mp-team mp-away">
+          <span class="mp-badge" style="background:#0e2545;border-color:#d4a84b;">AT</span>
+          <strong>American Titans</strong>
+          <span>Ruth · Williams · Gehrig · Griffey Jr. · Pedro · Rivera</span>
+        </div>
+        <div class="mp-vs">VS</div>
+        <div class="mp-team mp-home">
+          <span class="mp-badge" style="background:#6e1d26;border-color:#d9ab50;">NM</span>
+          <strong>National Monarchs</strong>
+          <span>Mays · Aaron · Bonds · Robinson · Koufax · Maddux</span>
+        </div>
+      </div>
+
+      <div class="side-picker">
+        <span class="sp-label">MANAGE CLUB:</span>
+        <button class="sp-btn" data-side="away">American Titans (Away)</button>
+        <button class="sp-btn active" data-side="home">National Monarchs (Home)</button>
+      </div>
+
+      <div class="launch-actions">
+        <button class="launch-btn gold" id="btnPlayBall">PLAY BALL (MANAGER)</button>
+        <button class="launch-btn ghost" id="btnQuickDemo">QUICK DEMO (AUTO-SIM)</button>
+      </div>
+      <p class="launch-hint">Shortcuts: <kbd>Space</kbd> Action · <kbd>1–4</kbd> Pitch / Approach · <kbd>S</kbd> Steal · <kbd>B</kbd> Box Score</p>
+    </div>
+  </div>
+
+  <!-- BOX SCORE MODAL -->
+  <div class="modal-backdrop" id="boxScoreModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2>OFFICIAL BOX SCORE</h2>
+          <p class="modal-sub" id="boxScoreSub">Legends Diamond Classic</p>
+        </div>
+        <button class="close-btn" data-close="boxScoreModal">✕</button>
+      </div>
+      <div class="modal-body" id="boxScoreBody"></div>
+    </div>
+  </div>
+
+  <!-- BULLPEN MODAL -->
+  <div class="modal-backdrop" id="bullpenModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>BULLPEN &amp; PITCHING STAFF</h2>
+          <p class="modal-sub" id="bullpenSub">Select a reliever to enter immediately</p>
+        </div>
+        <button class="close-btn" data-close="bullpenModal">✕</button>
+      </div>
+      <div class="modal-body" id="bullpenBody"></div>
+    </div>
+  </div>
+
+  <!-- GAME OVER / MVP MODAL -->
+  <div class="modal-backdrop" id="gameOverModal">
+    <div class="modal-card modal-final">
+      <div class="modal-header">
+        <div>
+          <h2 id="finalHeadline">FINAL SCORE</h2>
+          <p class="modal-sub" id="finalSub">Legends Diamond</p>
+        </div>
+        <button class="close-btn" data-close="gameOverModal">✕</button>
+      </div>
+      <div class="modal-body" id="gameOverBody"></div>
+      <div class="final-actions">
+        <button class="launch-btn gold" id="btnRematch">PLAY REMATCH</button>
+        <button class="launch-btn ghost" id="btnFinalBoxScore">VIEW BOX SCORE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts in dependency order (classic tags so file:// double-click works seamlessly) -->
+  <script src="js/roster.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/portraits.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/stadium.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
